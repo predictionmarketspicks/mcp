@@ -108,6 +108,20 @@ What to know before installing:
 - **Updates:** nothing updates itself; the tool set is served by the remote server at runtime.
 - **Server logs:** per call, the server records the tool name, a timestamp, the client type and version, the success or error code, the `via` tag and a salted hash of the IP address. It does not store call arguments or results.
 
+## Install in Cursor
+
+One click: the **Add to Cursor** link under [Connect](#connect). Or add the server to `~/.cursor/mcp.json` by hand:
+
+```json
+{
+  "mcpServers": {
+    "predictionmarketspicks": { "url": "https://predictionmarketspicks.com/api/mcp/mcp?via=cursor" }
+  }
+}
+```
+
+This repo is also a Cursor Plugin: `.cursor-plugin/plugin.json` bundles the same hosted server with the `prediction-markets` skill in `skills/`. Then ask in chat, for example: *"What is Kalshi pricing for the next Fed decision, and is Polymarket cheaper?"*
+
 ## Install the agent skill
 
 The same skill works in any agent that reads [Agent Skills](https://agentskills.io) (Claude Code, Cursor, Codex and others):

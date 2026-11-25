@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "predictionmarketspicks": {
+      "url": "https://predictionmarketspicks.com/api/mcp/mcp?via=cursor-marketplace"
+    }
+  }
+}

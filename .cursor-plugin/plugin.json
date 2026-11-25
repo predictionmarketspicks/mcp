@@ -1,0 +1,12 @@
+{
+  "name": "predictionmarketspicks",
+  "version": "1.0.0",
+  "description": "Live Kalshi and Polymarket prices plus quant tools inside Cursor: best price across venues, cross-venue gaps, expected value and Kelly sizing, NFL/NBA/NHL boards, Fed odds, elections, weather and 15-minute markets. Free, read-only, no API key.",
+  "author": { "name": "PredictionMarketsPicks", "email": "predictionmarketspicks@gmail.com" },
+  "homepage": "https://predictionmarketspicks.com/mcp",
+  "repository": "https://github.com/predictionmarketspicks/mcp",
+  "license": "MIT",
+  "keywords": ["prediction-markets", "kalshi", "polymarket", "mcp", "expected-value", "kelly", "nfl", "nba", "fed", "elections"],
+  "logo": "assets/logo.png",
+  "mcpServers": ".cursor-plugin/mcp.json"
+}
