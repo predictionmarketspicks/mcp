@@ -40,6 +40,27 @@ Not affiliated with or endorsed by Kalshi. What Kalshi's server covers and what 
 - **Claude, ChatGPT & Cursor:** paste one URL and ask. ([40s demo](https://www.youtube.com/watch?v=ulgw1yUeP-Q) · [Cursor setup](https://predictionmarketspicks.com/mcp/cursor?utm_source=github&utm_medium=readme&utm_campaign=mcp-readme))
 - **Kalshi weather edges + Kelly sizing:** forecast vs market, then the position size, in one chat. ([46s demo](https://www.youtube.com/watch?v=uafQ9UtOgwM) · [weather](https://predictionmarketspicks.com/weather?utm_source=github&utm_medium=readme&utm_campaign=mcp-readme))
 
+## Kalshi BTC 15-minute signals
+
+`fifteen_min_board` is a free, read-only feed for anyone building a Kalshi BTC 15-minute bot or watching the market by hand. No key needed. It places no orders.
+
+```text
+You:   What is the Kalshi BTC 15-minute market doing right now?
+Agent: calls fifteen_min_board({ "series": "btc" })
+```
+
+One call returns, for the open KXBTC15M window:
+
+| Field | What it is |
+|---|---|
+| `yes_bid_cents` / `yes_ask_cents` / `yes_mid_cents` | Kalshi's two-sided price for "bitcoin finishes above the target" |
+| `target_price`, `closes_et`, `window_context.seconds_left` | The strike locked at the open, the close, and the countdown |
+| `settles_on` | CF Benchmarks, averaged over the window's final 60 seconds |
+| `settled_up_share_last_96` | How the last 96 windows (24 hours) settled |
+| `our_model` | Our one published rule (top-of-hour momentum), its last and next decision, and its live record on our own Kalshi account after fees, losses included |
+
+Pass `"horizon": "5m"` for the 5-minute BTC, ETH, SOL and XRP windows, or omit `series` for every 15-minute series (crypto, metals, energy, currencies). The same board is live, free, on the [Kalshi BTC 15-minute odds page](https://predictionmarketspicks.com/tools/bitcoin-edge-15m?utm_source=github&utm_medium=readme&utm_campaign=mcp-readme), and as public JSON at `https://predictionmarketspicks.com/api/tools/bitcoin-edge-15m`.
+
 ## Connect
 
 **One click:** [Add to Cursor](https://cursor.com/install-mcp?name=predictionmarketspicks&config=eyJ1cmwiOiJodHRwczovL3ByZWRpY3Rpb25tYXJrZXRzcGlja3MuY29tL2FwaS9tY3AvbWNwIn0%3D) · [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=predictionmarketspicks&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpredictionmarketspicks.com%2Fapi%2Fmcp%2Fmcp%22%7D) · Gemini CLI: `gemini extensions install https://github.com/predictionmarketspicks/mcp`
