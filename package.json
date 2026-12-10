@@ -1,13 +1,14 @@
 {
   "name": "@predictionmarketspicks/mcp",
   "version": "1.13.2",
-  "description": "MCP server for Kalshi & Polymarket prediction markets. Free, no key: NFL player-prop board, Kalshi vs Polymarket price gaps, 15-minute crypto and metals markets, Fed odds, NHL, EV and Kelly math. Publicly graded track record.",
+  "description": "Kalshi MCP server (plus Polymarket US and Novig): quant tools for AI agents. EV, Kelly, combo pricing, arbitrage. Prices and sizes positions; does not place trades or read an account. Free, no key: NFL player-prop board, Kalshi vs Polymarket price gaps, 15-minute crypto and metals markets, Fed odds, NHL, EV and Kelly math. Publicly graded track record.",
   "keywords": [
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "prediction-markets",
     "kalshi",
+    "kalshi-mcp",
     "polymarket",
     "expected-value",
     "kelly-criterion",
