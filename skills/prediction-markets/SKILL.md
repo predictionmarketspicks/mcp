@@ -30,6 +30,7 @@ failing — pass that link on and answer with what the free tools return.
 
 | Question | Tool |
 |---|---|
+| Any topic — "are there markets on X?" (Kalshi + Polymarket US) | `market_search` |
 | Cheapest venue for this contract | `best_price` |
 | Same outcome priced differently across venues | `find_arbitrage` |
 | What's moving / today's edges | `market_pulse`, `edge_alerts` |
@@ -53,6 +54,8 @@ failing — pass that link on and answer with what the free tools return.
 | Why a game, prop or player reads the way it does | `explain_game`, `explain_prop`, `explain_player` |
 | Fantasy: start/sit, waivers, sleepers, outlook, league | `start_sit`, `waiver_targets`, `sleepers_and_busts`, `player_outlook`, `my_league` |
 | How the models have done | `track_record` |
+| How each model version is doing (live vs test) | `edge_lab` |
+| Where a temperature market will settle / is a strike already decided | `weather_settlement` |
 
 ## A standard pass
 
