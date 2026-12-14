@@ -1,0 +1,15 @@
+{
+  "name": "predictionmarketspicks",
+  "description": "PredictionMarketsPicks: live Kalshi and Polymarket US prices with the math done, for Claude Code.",
+  "owner": {
+    "name": "PredictionMarketsPicks",
+    "url": "https://predictionmarketspicks.com"
+  },
+  "plugins": [
+    {
+      "name": "predictionmarketspicks",
+      "source": "./",
+      "description": "The hosted PredictionMarketsPicks MCP server (remote, no key) plus the prediction-markets skill: search any topic, cheapest venue after fees, EV, Kelly sizing, NFL/NBA/NHL boards, Fed odds."
+    }
+  ]
+}

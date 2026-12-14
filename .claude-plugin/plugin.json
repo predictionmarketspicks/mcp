@@ -1,0 +1,19 @@
+{
+  "name": "predictionmarketspicks",
+  "version": "1.0.1",
+  "description": "Prediction-market prices with the math done, for Kalshi, Polymarket US and Novig: search any topic, cheapest venue after fees, EV and Kelly sizing, NFL/NBA/NHL boards, Fed odds. Hosted server, no API key, read-only.",
+  "author": {
+    "name": "PredictionMarketsPicks",
+    "url": "https://predictionmarketspicks.com"
+  },
+  "homepage": "https://predictionmarketspicks.com/mcp",
+  "repository": "https://github.com/predictionmarketspicks/mcp",
+  "license": "MIT",
+  "keywords": ["prediction-markets", "kalshi", "polymarket", "mcp", "quant"],
+  "mcpServers": {
+    "predictionmarketspicks": {
+      "type": "http",
+      "url": "https://predictionmarketspicks.com/api/mcp/mcp?via=claude-code-plugin"
+    }
+  }
+}
