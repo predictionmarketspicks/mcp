@@ -7,8 +7,11 @@ Kalshi MCP server (plus Polymarket US and Novig) — quant tools for AI agents: 
 [![npm](https://img.shields.io/npm/v/@predictionmarketspicks/mcp)](https://www.npmjs.com/package/@predictionmarketspicks/mcp)
 [![mcp MCP server](https://glama.ai/mcp/servers/predictionmarketspicks/mcp/badges/card.svg)](https://glama.ai/mcp/servers/predictionmarketspicks/mcp)
 [![M8ven Verified](https://m8ven.ai/badge/mcp/predictionmarketspicks-mcp-1enswv?variant=verified&v=0422870dff2e78a45472abf4ab88861e)](https://m8ven.ai/mcp/predictionmarketspicks-mcp-1enswv?s=readme)
+[![GitHub stars](https://img.shields.io/github/stars/predictionmarketspicks/mcp?style=social)](https://github.com/predictionmarketspicks/mcp/stargazers)
 
-**Kalshi MCP server (plus Polymarket US and Novig) — quant tools for AI agents: EV, Kelly, combo pricing, arbitrage.** 42 tools on the main endpoint, 36 of them free with no key. It prices and sizes positions: it does not place trades and it does not read an account.
+Your AI can read a Kalshi price. This does the math on it: which venue is cheapest after fees, whether the price is +EV, how much to put on it, and how our models have actually done. Ask about any topic and it finds the market on Kalshi and Polymarket US.
+
+**Kalshi MCP server (plus Polymarket US and Novig) — quant tools for AI agents: EV, Kelly, combo pricing, arbitrage.** 43 tools on the main endpoint, 38 of them free with no key. It prices and sizes positions: it does not place trades and it does not read an account.
 
 A hosted **Model Context Protocol** server that gives AI agents quant tools for **Kalshi** and **Polymarket** prediction markets — expected value, Kelly sizing, Bayesian updating, probability conversion, cross-platform price gaps, Fed rate odds, Kalshi's 15-minute markets and perps (with liquidation estimates), live edge signals, and the in-season NFL model: power ratings, win probability, The Ladder, the weekly prop board and game/prop edges.
 
@@ -29,10 +32,28 @@ Not affiliated with or endorsed by Kalshi. What Kalshi's server covers and what 
 
 - **Endpoint (Streamable HTTP):** `https://predictionmarketspicks.com/api/mcp/mcp?via=npm`
 - **Registry name:** `com.predictionmarketspicks/quant` ([MCP registry](https://registry.modelcontextprotocol.io))
-- **42 tools** on the main endpoint (`/api/mcp/mcp`), **47** across the two hosted servers: the fantasy-draft server adds `adp_market_gaps`, `best_available`, `compare_players`, `draft_board` and `who_do_i_draft`. 36 of the 42 on the main endpoint are free with no key. Counts read from the live `tools/list` on 2026-12-10.
+- **43 tools** on the main endpoint (`/api/mcp/mcp`), **48** across the two hosted servers: the fantasy-draft server adds `adp_market_gaps`, `best_available`, `compare_players`, `draft_board` and `who_do_i_draft`. 38 of the 43 on the main endpoint are free with no key. Counts read from the live `tools/list` on 2026-12-14.
 - **Fantasy draft landing page:** [predictionmarketspicks.com/draft](https://predictionmarketspicks.com/draft?utm_source=github&utm_medium=readme&utm_campaign=mcp-readme) — the eight draft tools, connect instructions, and the model behind the board. During the season all eight answer week-by-week NFL market questions instead of draft questions.
 
 ## See it work
+
+```text
+# live output, Dec 14, 2026 10:51 AM ET — market_search {"q": "super bowl", "limit": 4}
+Kalshi: Pro Football Champion (2026-27) — San Francisco 30¢ · Buffalo 16¢ · Chicago 11¢ · 24h volume 7,056,161 contracts · closes Feb 13, 2029
+Kalshi: Pro Football Championship Game Matchup (Championship Game (2026-27)) — Buffalo vs San Francisco 17¢ · Kansas City vs San Francisco 10¢ · Cincinnati vs San Francisco 8¢ · 24h volume 380,287 contracts · closes Feb 21, 2027
+Polymarket US: Pro Football Champion 2027 — 49ers 30¢ · Bills 16¢ · Bears 12¢ · closes Feb 28, 2027
+Polymarket US: Pro Football Championship Matchup — CIN Bengals vs SF 49ers 24¢ · DEN Broncos vs CHI Bears 6¢ · DEN Broncos vs SF 49ers 6¢ · closes Feb 28, 2027
+Prices are the cost to buy YES right now (the ask), read live per search; fees not included. Not the same contract across venues unless the titles say so.
+PolymarketPartner: PredictionMarketsPicks is a paid Polymarket partner. Polymarket US prices are shown for information.
+
+# live output, Dec 14, 2026 10:51 AM ET — fed_rate_odds {}
+Fed rate odds — Jan 26–27, 2027 (44 days out): hold 20%, hike 79%, cut 1% — Kalshi's raw prices sum to 103%, scaled to 100. Market-implied, from Kalshi; raw prices: hold 21%, hike 81%, cut 1%.
+  Jan 26–27, 2027: hold 21%  hike 81%  cut 1%
+  Mar 16–17, 2027: hold 40%  hike 57%  cut 8%
+  Apr 27–28, 2027: hold 68%  hike 20%  cut 15%
+Polymarket US (same per-meeting question, Jan 26–27, 2027): hold 21%, hike 80%, cut 1% (as of 2026-12-14T15:43:49.022Z). Hold is 0.0pp vs Kalshi.
+PolymarketPartner: PredictionMarketsPicks is a paid Polymarket partner. Polymarket US prices are shown for information.
+```
 
 [![Kalshi vs Polymarket price gaps in one question](https://img.youtube.com/vi/gye5D6neAg0/maxresdefault.jpg)](https://www.youtube.com/watch?v=gye5D6neAg0)
 
@@ -86,7 +107,7 @@ claude mcp add --transport http predictionmarketspicks https://predictionmarkets
 }
 ```
 
-That relays the hosted server verbatim — all 42 tools on the main endpoint, live data, tool schemas and result payloads untouched. Set `PMP_API_KEY` in the server's `env` to unlock the Pro tools; without one you get the free tools at free depth.
+That relays the hosted server verbatim — all 43 tools on the main endpoint, live data, tool schemas and result payloads untouched. Set `PMP_API_KEY` in the server's `env` to unlock the Pro tools; without one you get the free tools at free depth.
 
 ```
 npx @predictionmarketspicks/mcp            # bridge to the hosted quant server (default)
@@ -100,7 +121,7 @@ npx @predictionmarketspicks/mcp --local    # 6 calculators, offline, no network 
 
 | Server | Endpoint | Exposes |
 |---|---|---|
-| `com.predictionmarketspicks/quant` | `https://predictionmarketspicks.com/api/mcp/mcp?via=npm` | 42 tools |
+| `com.predictionmarketspicks/quant` | `https://predictionmarketspicks.com/api/mcp/mcp?via=npm` | 43 tools |
 | `com.predictionmarketspicks/fantasy-draft` | `https://predictionmarketspicks.com/api/mcp-draft/mcp?via=github` | 11 tools: the 8 draft tools (all answer in season with the week's market) plus the in-season league tools `my_league`, `start_sit` and `waiver_targets` |
 | `com.predictionmarketspicks/weather` | `https://predictionmarketspicks.com/api/mcp-weather/mcp?via=github` | The 8-tool weather loop: `weather_board` (every open Kalshi daily-high strike) + `weather_settlement` + `edge_alerts` (weather feed) + the five calculators |
 | `com.predictionmarketspicks/commodities` | `https://predictionmarketspicks.com/api/mcp-commodities/mcp?via=github` | The 10-tool macro & commodities desk: `fifteen_min_board`, `perps_board`, `perp_liquidation`, `commodity_edge` (gold / silver / oil / bitcoin), `fed_rate_odds`, `market_pulse`, `base_rate_gap` + three calculators |
@@ -129,7 +150,18 @@ What to know before installing:
 - **Auth:** none — no API key, no OAuth, no environment variables. A few tools are Pro and return `requires_pro: true` with an upgrade link instead of data.
 - **Local access:** none. The Hermes package is `mcp.json` + a Markdown skill — no executable code runs on your machine, no file reads or writes, no shell, no credential files.
 - **Updates:** nothing updates itself; the tool set is served by the remote server at runtime.
-- **Server logs:** per call, the server records the tool name, a timestamp, the client type and version, the success or error code, the `via` tag and a salted hash of the IP address. It does not store call arguments or results.
+- **Server logs:** per call, the server records the tool name and server, the access tier and key id (never the key), the client name, version and user-agent family, the success, gate or error code (and the name of an invalid field), the `via` tag, a salted hash of the IP address, HMAC session ids, a hashed host user id where the host sends one, and a salted account hash for signed-in callers. It does not store call arguments, results or raw IP addresses.
+
+Using it? A star on this repo helps other agents and directories find it.
+
+## Install in Claude Code
+
+The same server and skill as a Claude Code plugin (remote server, nothing runs locally):
+
+```bash
+claude plugin marketplace add predictionmarketspicks/mcp
+claude plugin install predictionmarketspicks@predictionmarketspicks
+```
 
 ## Install in Cursor
 
@@ -174,6 +206,7 @@ Free tools need no key. Pro tools read the live PMP edge engines and require a P
 
 | Tool | What it does |
 |---|---|
+| `market_search` | Any topic: every open Kalshi event and Polymarket US market that matches, with the top contracts, the live price to buy YES and 24h volume. Venues side by side, never called the same contract. |
 | `fed_rate_odds` | Live Kalshi-implied odds of a Fed rate cut, hold or hike at each remaining 2026 FOMC meeting, plus the next meeting and the current fed funds rate. |
 | `fifteen_min_board` | Every Kalshi 15-minute series live — crypto, gold, silver, oil, natural gas, copper, currencies — with the open window's YES price, close time, settlement source, and how the last 96 windows settled. |
 | `perps_board` | Every Kalshi perp — price, volume, open interest, max leverage, and what funding has cost a long since launch. |
@@ -260,3 +293,5 @@ Built by [PredictionMarketsPicks](https://predictionmarketspicks.com/?utm_source
 ## License
 
 MIT — see [`LICENSE`](./LICENSE).
+
+Using it? A star on this repo helps other agents and directories find it.
