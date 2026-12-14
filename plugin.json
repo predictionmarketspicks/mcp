@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "predictionmarketspicks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live prediction-market prices and quant tools for Kalshi, Polymarket and other venues through the hosted PredictionMarketsPicks MCP server, with the prediction-markets skill bundled.",
   "author": {
     "name": "PredictionMarketsPicks",
