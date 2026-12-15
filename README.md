@@ -11,7 +11,7 @@ Kalshi MCP server (plus Polymarket US and Novig) — quant tools for AI agents: 
 
 Your AI can read a Kalshi price. This does the math on it: which venue is cheapest after fees, whether the price is +EV, how much to put on it, and how our models have actually done. Ask about any topic and it finds the market on Kalshi and Polymarket US.
 
-**Kalshi MCP server (plus Polymarket US and Novig) — quant tools for AI agents: EV, Kelly, combo pricing, arbitrage.** 43 tools on the main endpoint, 38 of them free with no key. It prices and sizes positions: it does not place trades and it does not read an account.
+**Kalshi MCP server (plus Polymarket US and Novig) — quant tools for AI agents: EV, Kelly, combo pricing, arbitrage.** 44 tools on the main endpoint, 39 of them free with no key. It prices and sizes positions: it does not place trades and it does not read an account.
 
 A hosted **Model Context Protocol** server that gives AI agents quant tools for **Kalshi** and **Polymarket** prediction markets — expected value, Kelly sizing, Bayesian updating, probability conversion, cross-platform price gaps, Fed rate odds, Kalshi's 15-minute markets and perps (with liquidation estimates), live edge signals, and the in-season NFL model: power ratings, win probability, The Ladder, the weekly prop board and game/prop edges.
 
@@ -32,7 +32,7 @@ Not affiliated with or endorsed by Kalshi. What Kalshi's server covers and what 
 
 - **Endpoint (Streamable HTTP):** `https://predictionmarketspicks.com/api/mcp/mcp?via=npm`
 - **Registry name:** `com.predictionmarketspicks/quant` ([MCP registry](https://registry.modelcontextprotocol.io))
-- **43 tools** on the main endpoint (`/api/mcp/mcp`), **48** across the two hosted servers: the fantasy-draft server adds `adp_market_gaps`, `best_available`, `compare_players`, `draft_board` and `who_do_i_draft`. 38 of the 43 on the main endpoint are free with no key. Counts read from the live `tools/list` on 2026-12-14.
+- **44 tools** on the main endpoint (`/api/mcp/mcp`), **49** across the two hosted servers: the fantasy-draft server adds `adp_market_gaps`, `best_available`, `compare_players`, `draft_board` and `who_do_i_draft`. 39 of the 44 on the main endpoint are free with no key. Counts read from the live `tools/list` on 2026-12-15.
 - **Fantasy draft landing page:** [predictionmarketspicks.com/draft](https://predictionmarketspicks.com/draft?utm_source=github&utm_medium=readme&utm_campaign=mcp-readme) — the eight draft tools, connect instructions, and the model behind the board. During the season all eight answer week-by-week NFL market questions instead of draft questions.
 
 ## See it work
@@ -107,7 +107,7 @@ claude mcp add --transport http predictionmarketspicks https://predictionmarkets
 }
 ```
 
-That relays the hosted server verbatim — all 43 tools on the main endpoint, live data, tool schemas and result payloads untouched. Set `PMP_API_KEY` in the server's `env` to unlock the Pro tools; without one you get the free tools at free depth.
+That relays the hosted server verbatim — all 44 tools on the main endpoint, live data, tool schemas and result payloads untouched. Set `PMP_API_KEY` in the server's `env` to unlock the Pro tools; without one you get the free tools at free depth.
 
 ```
 npx @predictionmarketspicks/mcp            # bridge to the hosted quant server (default)
@@ -121,7 +121,7 @@ npx @predictionmarketspicks/mcp --local    # 6 calculators, offline, no network 
 
 | Server | Endpoint | Exposes |
 |---|---|---|
-| `com.predictionmarketspicks/quant` | `https://predictionmarketspicks.com/api/mcp/mcp?via=npm` | 43 tools |
+| `com.predictionmarketspicks/quant` | `https://predictionmarketspicks.com/api/mcp/mcp?via=npm` | 44 tools |
 | `com.predictionmarketspicks/fantasy-draft` | `https://predictionmarketspicks.com/api/mcp-draft/mcp?via=github` | 11 tools: the 8 draft tools (all answer in season with the week's market) plus the in-season league tools `my_league`, `start_sit` and `waiver_targets` |
 | `com.predictionmarketspicks/weather` | `https://predictionmarketspicks.com/api/mcp-weather/mcp?via=github` | The 8-tool weather loop: `weather_board` (every open Kalshi daily-high strike) + `weather_settlement` + `edge_alerts` (weather feed) + the five calculators |
 | `com.predictionmarketspicks/commodities` | `https://predictionmarketspicks.com/api/mcp-commodities/mcp?via=github` | The 10-tool macro & commodities desk: `fifteen_min_board`, `perps_board`, `perp_liquidation`, `commodity_edge` (gold / silver / oil / bitcoin), `fed_rate_odds`, `market_pulse`, `base_rate_gap` + three calculators |
