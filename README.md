@@ -177,6 +177,25 @@ One click: the **Add to Cursor** link under [Connect](#connect). Or add the serv
 
 This repo is also a Cursor Plugin: `.cursor-plugin/plugin.json` bundles the same hosted server with the `prediction-markets` skill in `skills/`. Then ask in chat, for example: *"What is Kalshi pricing for the next Fed decision, and is Polymarket cheaper?"*
 
+## Install in Cline
+
+Add this entry to Cline's `cline_mcp_settings.json` (set `type` explicitly: left out, Cline treats the server as SSE):
+
+```json
+{
+  "mcpServers": {
+    "predictionmarketspicks": {
+      "type": "streamableHttp",
+      "url": "https://predictionmarketspicks.com/api/mcp/mcp?via=cline",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+It is a hosted server: nothing to clone or build, and no key.
+
 ## Install the agent skill
 
 The same skill works in any agent that reads [Agent Skills](https://agentskills.io) (Claude Code, Cursor, Codex and others):
